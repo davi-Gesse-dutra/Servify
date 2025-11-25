@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Entrar ou Cadastrar - Servify</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Inter", Arial, sans-serif;
+      }
+      body {
+        background: #f3f4f6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        color: #0f172a;
+      }
+      .card {
+        background: #fff;
+        width: 100%;
+        max-width: 460px;
+        border-radius: 12px;
+        padding: 28px;
+        box-shadow: 0 6px 18px rgba(2, 6, 23, 0.08);
+      }
+      h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #1e3a8a;
+      }
+      .tabs {
+        display: flex;
+        justify-content: space-around;
+        margin-bottom: 20px;
+      }
+      .tab {
+        flex: 1;
+        text-align: center;
+        padding: 10px 0;
+        cursor: pointer;
+        border-bottom: 3px solid transparent;
+        font-weight: 600;
+        color: #475569;
+      }
+      .tab.active {
+        border-color: #2563eb;
+        color: #2563eb;
+      }
+      form {
+        display: none;
+      }
+      form.active {
+        display: block;
+      }
+      label {
+        display: block;
+        margin-top: 12px;
+        font-size: 14px;
+        color: #334155;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+        margin-top: 6px;
+        font-size: 15px;
+      }
+      button {
+        margin-top: 18px;
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        background: #2563eb;
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #1e40af;
+      }
+      .error {
+        color: #dc2626;
+        font-size: 13px;
+        margin-top: 6px;
+      }
+      .success {
+        color: #16a34a;
+        font-size: 15px;
+        text-align: center;
+        margin-top: 10px;
+      }
+      .role-switch {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin: 10px 0 15px 0;
+      }
+      .role-switch button {
+        background: #e2e8f0;
+        color: #334155;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 6px;
+        cursor: pointer;
+        width: auto;
+      }
+      .role-switch button.active {
+        background: #2563eb;
+        color: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h2>Servify</h2>
+      <div class="tabs">
+        <div class="tab active" id="tabLogin">Entrar</div>
+        <div class="tab" id="tabRegister">Cadastrar-se</div>
+      </div>
+
+      <form id="loginForm" class="active">
+        <label for="loginEmail">E-mail</label>
+        <input type="email" id="loginEmail" placeholder="seuemail@email.com" />
+        <label for="loginPassword">Senha</label>
+        <input
+          type="password"
+          id="loginPassword"
+          placeholder="Digite sua senha"
+        />
+        <p class="error" id="loginError"></p>
+        <p class="success" id="loginSuccess"></p>
+        <button type="submit">Entrar</button>
+      </form>
+
+      <form id="registerForm">
+        <div class="role-switch">
+          <button type="button" id="btnCliente" class="active">
+            Sou Cliente
+          </button>
+          <button type="button" id="btnPrestador">Sou Prestador</button>
+        </div>
+
+        <div id="fieldsCliente">
+          <label>Nome completo</label>
+          <input type="text" id="nomeCliente" />
+
+          <label>Endereço</label>
+          <input type="text" id="endCliente" />
+
+          <label>E-mail</label>
+          <input type="email" id="emailCliente" />
+
+          <label>Idade</label>
+          <input type="number" id="idadeCliente" />
+
+          <label>CPF</label>
+          <input type="text" id="cpfCliente" placeholder="000.000.000-00" />
+
+          <label>Senha</label>
+          <input type="password" id="senhaCliente" />
+
+          <label>Confirmar senha</label>
+          <input type="password" id="confirmSenhaCliente" />
+        </div>
+
+        <div id="fieldsPrestador" style="display: none">
+          <label>Nome completo</label>
+          <input type="text" id="nomePrestador" />
+
+          <label>Endereço</label>
+          <input type="text" id="endPrestador" />
+
+          <label>E-mail</label>
+          <input type="email" id="emailPrestador" />
+
+          <label>Idade</label>
+          <input type="number" id="idadePrestador" />
+
+          <label>CPF</label>
+          <input type="text" id="cpfPrestador" placeholder="000.000.000-00" />
+
+          <label>Telefone</label>
+          <input type="text" id="telPrestador" placeholder="(00) 00000-0000" />
+
+          <label>Senha</label>
+          <input type="password" id="senhaPrestador" />
+
+          <label>Confirmar senha</label>
+          <input type="password" id="confirmSenhaPrestador" />
+        </div>
+
+        <p class="error" id="registerError"></p>
+        <p class="success" id="registerSuccess"></p>
+        <button type="submit">Cadastrar</button>
+      </form>
+    </div>
+
+    <script>
+      const tabLogin = document.getElementById("tabLogin");
+      const tabRegister = document.getElementById("tabRegister");
+      const loginForm = document.getElementById("loginForm");
+      const registerForm = document.getElementById("registerForm");
+
+      tabLogin.onclick = () => {
+        tabLogin.classList.add("active");
+        tabRegister.classList.remove("active");
+        loginForm.classList.add("active");
+        registerForm.classList.remove("active");
+      };
+      tabRegister.onclick = () => {
+        tabRegister.classList.add("active");
+        tabLogin.classList.remove("active");
+        registerForm.classList.add("active");
+        loginForm.classList.remove("active");
+      };
+
+      const btnCliente = document.getElementById("btnCliente");
+      const btnPrestador = document.getElementById("btnPrestador");
+      const fieldsCliente = document.getElementById("fieldsCliente");
+      const fieldsPrestador = document.getElementById("fieldsPrestador");
+
+      btnCliente.onclick = () => {
+        btnCliente.classList.add("active");
+        btnPrestador.classList.remove("active");
+        fieldsCliente.style.display = "block";
+        fieldsPrestador.style.display = "none";
+      };
+      btnPrestador.onclick = () => {
+        btnPrestador.classList.add("active");
+        btnCliente.classList.remove("active");
+        fieldsCliente.style.display = "none";
+        fieldsPrestador.style.display = "block";
+      };
+
+      const loginError = document.getElementById("loginError");
+      const loginSuccess = document.getElementById("loginSuccess");
+      loginForm.onsubmit = (e) => {
+        e.preventDefault();
+        loginError.textContent = "";
+        loginSuccess.textContent = "";
+        const email = document.getElementById("loginEmail").value.trim();
+        const pass = document.getElementById("loginPassword").value.trim();
+        if (!email || !pass) {
+          loginError.textContent = "Preencha todos os campos.";
+          return;
+        }
+        loginSuccess.textContent = "Login realizado com sucesso!";
+        setTimeout(() => (window.location.href = "index.html"), 1500);
+      };
+
+      const registerError = document.getElementById("registerError");
+      const registerSuccess = document.getElementById("registerSuccess");
+      registerForm.onsubmit = (e) => {
+        e.preventDefault();
+        registerError.textContent = "";
+        registerSuccess.textContent = "";
+
+        const isCliente = btnCliente.classList.contains("active");
+        let campos = [];
+
+        if (isCliente) {
+          campos = [
+            nomeCliente,
+            localCliente,
+            horaCliente,
+            pagCliente,
+            emailCliente,
+            senhaCliente,
+            confirmSenhaCliente,
+          ];
+        } else {
+          campos = [
+            nomePrestador,
+            idadePrestador,
+            servPrestador,
+            anexoPrestador,
+            demoPrestador,
+            valorPrestador,
+            localPrestador,
+            dispPrestador,
+            emailPrestador,
+            senhaPrestador,
+            confirmSenhaPrestador,
+          ];
+        }
+
+        for (let c of campos) {
+          if (!c.value.trim()) {
+            registerError.textContent =
+              "Preencha todos os campos obrigatórios.";
+            return;
+          }
+        }
+
+        const senha = campos[campos.length - 2].value;
+        const conf = campos[campos.length - 1].value;
+        if (senha !== conf) {
+          registerError.textContent = "As senhas não coincidem.";
+          return;
+        }
+
+        registerSuccess.textContent = "Cadastro realizado com sucesso!";
+        setTimeout(() => (window.location.href = "index.html"), 1500);
+      };
+    </script>
+  </body>
+</html>

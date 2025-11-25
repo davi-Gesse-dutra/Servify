@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Servify - Marketplace de Serviços</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        height: 100%;
+        font-family: Inter, Arial, Helvetica, sans-serif;
+        background: #f3f4f6;
+        color: #0f172a;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 28px;
+        background: #fff;
+        box-shadow: 0 1px 6px rgba(2, 6, 23, 0.06);
+      }
+      .logo {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .logo .mark {
+        width: 44px;
+        height: 44px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #2563eb, #06b6d4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-weight: 700;
+      }
+      nav {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      nav button,
+      nav a {
+        background: transparent;
+        border: none;
+        padding: 8px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        color: #334155;
+      }
+      nav button:hover,
+      nav a:hover {
+        background: #eef2ff;
+        color: #1e3a8a;
+      }
+      .container {
+        max-width: 1100px;
+        margin: 28px auto;
+        padding: 0 18px;
+      }
+
+      .hero {
+        background: #fff;
+        border-radius: 12px;
+        padding: 18px;
+        display: flex;
+        gap: 18px;
+        align-items: center;
+        box-shadow: 0 6px 18px rgba(2, 6, 23, 0.04);
+      }
+      .hero .left {
+        flex: 1;
+      }
+      .search {
+        display: flex;
+        gap: 10px;
+      }
+      .search input {
+        flex: 1;
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid #e6eef7;
+        font-size: 15px;
+      }
+      .search button {
+        padding: 11px 16px;
+        border-radius: 10px;
+        border: none;
+        background: #2563eb;
+        color: #fff;
+        cursor: pointer;
+      }
+      .chips {
+        display: flex;
+        gap: 8px;
+        margin-top: 10px;
+        flex-wrap: wrap;
+      }
+      .chip {
+        background: #f1f5f9;
+        padding: 8px 12px;
+        border-radius: 999px;
+        font-size: 13px;
+        color: #111827;
+        cursor: pointer;
+      }
+      .chip:hover {
+        background: #e6eef7;
+      }
+      .hero .cta {
+        width: 220px;
+        text-align: center;
+      }
+      .primary-btn {
+        background: #2563eb;
+        color: #fff;
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+      }
+      /* grid */
+      .toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 18px;
+        gap: 12px;
+      }
+      .filters {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .filters select {
+        padding: 8px;
+        border-radius: 8px;
+        border: 1px solid #e6eef7;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 18px;
+        margin-top: 14px;
+      }
+      .card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 12px;
+        box-shadow: 0 6px 18px rgba(2, 6, 23, 0.04);
+        display: flex;
+        flex-direction: column;
+      }
+      .card img {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+      .meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 8px;
+      }
+      .card .title {
+        font-weight: 700;
+        margin-top: 10px;
+      }
+
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(2, 6, 23, 0.45);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        z-index: 60;
+      }
+      .modal {
+        background: #fff;
+        border-radius: 12px;
+        max-width: 760px;
+        width: 100%;
+        padding: 18px;
+        box-shadow: 0 10px 30px rgba(2, 6, 23, 0.3);
+      }
+      .modal .row {
+        display: flex;
+        gap: 12px;
+      }
+      label {
+        display: block;
+        font-size: 13px;
+        color: #374151;
+        margin-top: 8px;
+      }
+      input[type="text"],
+      input[type="number"],
+      select,
+      textarea {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #e6eef7;
+        margin-top: 6px;
+      }
+      textarea {
+        min-height: 100px;
+        resize: vertical;
+      }
+      .modal-footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .btn-ghost {
+        background: transparent;
+        border: 1px solid #e6eef7;
+        padding: 10px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      .error {
+        color: #dc2626;
+        font-size: 13px;
+        margin-top: 6px;
+      }
+      /* details panel */
+      .details-panel {
+        display: flex;
+        gap: 18px;
+        align-items: start;
+      }
+      .details-panel img {
+        width: 100%;
+        max-height: 320px;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+
+      @media (max-width: 880px) {
+        .hero {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .details-panel {
+          flex-direction: column;
+        }
+        .modal .row {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <div class="mark">SF</div>
+        <div>
+          <div style="font-weight: 800">Servify</div>
+          <div style="font-size: 13px; color: #64748b">
+            Contrate profissionais perto de você
+          </div>
+        </div>
+      </div>
+      <nav>
+        <button id="navHome">Home</button>
+        <button id="navBuscar">Buscar</button>
+        <button id="openCreate">Criar Serviço</button>
+        <a href="login.html">Entrar</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="hero" aria-label="busca">
+        <div class="left">
+          <div class="search">
+            <input
+              id="q"
+              placeholder="Buscar por serviço ou prestador (ex: eletricista, João...)"
+            />
+            <button id="btnSearch">Buscar</button>
+          </div>
+          <div class="chips" id="chipContainer">
+            <div class="chip" data-cat="Elétrica">Elétrica</div>
+            <div class="chip" data-cat="Encanamento">Encanamento</div>
+            <div class="chip" data-cat="Montagem">Montagem</div>
+            <div class="chip" data-cat="Jardinagem">Jardinagem</div>
+            <div class="chip" data-cat="TI">TI</div>
+          </div>
+        </div>
+        <div class="cta">
+          <div style="font-size: 13px; color: #64748b">
+            Quer oferecer um serviço?
+          </div>
+          <button
+            class="primary-btn"
+            id="openCreateCTA"
+            style="margin-top: 10px"
+          >
+            Publicar serviço
+          </button>
+        </div>
+      </section>
+
+      <div class="toolbar">
+        <div class="filters">
+          <select id="filterCat">
+            <option value="">Todas categorias</option>
+            <option>Elétrica</option>
+            <option>Encanamento</option>
+            <option>Montagem</option>
+            <option>Jardinagem</option>
+            <option>TI</option>
+          </select>
+          <select id="sortBy">
+            <option value="relev">Ordenar: Relevância</option>
+            <option value="price-asc">Menor preço</option>
+            <option value="price-desc">Maior preço</option>
+          </select>
+        </div>
+        <div id="resultsInfo" style="color: #64748b; font-weight: 600">
+          0 resultados
+        </div>
+      </div>
+
+      <div class="grid" id="grid"></div>
+    </main>
+
+    <div
+      id="modalCreate"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="modal" role="document">
+        <h3 id="modalTitle">Publicar serviço</h3>
+        <form id="formCreate">
+          <label>Título do serviço *</label>
+          <input type="text" id="svcTitle" required />
+          <label>Categoria *</label>
+          <select id="svcCat" required>
+            <option value="">Selecione</option>
+            <option>Elétrica</option>
+            <option>Encanamento</option>
+            <option>Montagem</option>
+            <option>Jardinagem</option>
+            <option>TI</option>
+          </select>
+          <label>Descrição *</label>
+          <textarea id="svcDesc" required></textarea>
+          <div class="row">
+            <div style="flex: 1">
+              <label>Preço (R$) *</label>
+              <input type="number" id="svcPrice" min="0" required />
+            </div>
+            <div style="flex: 1">
+              <label>Prestador (nome) *</label>
+              <input type="text" id="svcProvider" required />
+            </div>
+          </div>
+          <label>Imagem (URL) — opcional</label>
+          <input type="text" id="svcImage" placeholder="https://..." />
+
+          <p id="createError" class="error" style="display: none"></p>
+
+          <div class="modal-footer">
+            <button type="button" class="btn-ghost" id="closeCreate">
+              Cancelar
+            </button>
+            <button type="submit" class="primary-btn">Publicar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="modalDetails" class="modal-backdrop">
+      <div class="modal" style="max-width: 820px">
+        <button id="closeDetails" class="btn-ghost" style="float: right">
+          Fechar
+        </button>
+        <div id="detailsContent" style="clear: both"></div>
+      </div>
+    </div>
+
+    <!-- MODAL CONTRATAR / PAGAMENTO APRIMORADO -->
+    <div id="modalPagamento" class="modal-backdrop">
+      <div class="modal" style="max-width: 520px">
+        <h3>Finalizar contratação</h3>
+
+        <div
+          style="
+            background: #f1f5f9;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 10px 0;
+          "
+        >
+          <div id="resumoServico" style="margin-top: 6px; color: #334155"></div>
+        </div>
+
+        <form id="formPagamento">
+          <label>Nome completo *</label>
+          <input type="text" required />
+
+          <label>Endereço *</label>
+          <input type="text" placeholder="Rua, número, bairro" required />
+
+          <label>Método de pagamento</label>
+          <select id="metodoPagamento" required>
+            <option value="cartao">Cartão de crédito</option>
+            <option value="pix">Pix</option>
+            <option value="boleto">Boleto</option>
+          </select>
+
+          <div id="pagamentoCartao">
+            <label>Nome no cartão</label>
+            <input type="text" />
+
+            <label>Número do cartão</label>
+            <input
+              type="text"
+              maxlength="19"
+              placeholder="0000 0000 0000 0000"
+            />
+
+            <div class="row">
+              <div style="flex: 1">
+                <label>Validade</label>
+                <input type="text" placeholder="MM/AA" />
+              </div>
+              <div style="flex: 1">
+                <label>CVV</label>
+                <input type="number" placeholder="123" />
+              </div>
+            </div>
+
+            <label>Parcelamento</label>
+            <select>
+              <option>1x sem juros</option>
+              <option>2x sem juros</option>
+              <option>3x sem juros</option>
+              <option>6x com juros</option>
+            </select>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn-ghost" id="closePagamento">
+              Cancelar
+            </button>
+            <button type="submit" class="primary-btn">
+              Confirmar contratação
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      let servicoSelecionado = null;
+      const modalPagamento = document.getElementById("modalPagamento");
+      const closePagamento = document.getElementById("closePagamento");
+
+      function abrirPagamento() {
+        modalPagamento.style.display = "flex";
+      }
+      function fecharPagamento() {
+        modalPagamento.style.display = "none";
+      }
+
+      closePagamento.onclick = fecharPagamento;
+      modalPagamento.addEventListener("click", (e) => {
+        if (e.target === modalPagamento) fecharPagamento();
+      });
+
+      const formPagamento = document.getElementById("formPagamento");
+      formPagamento.addEventListener("submit", (e) => {
+        e.preventDefault();
+        alert("Pagamento simulado com sucesso!");
+        fecharPagamento();
+      });
+
+      let services = [
+        {
+          id: cryptoRandomId(),
+          title: "Instalação de chuveiro elétrico",
+          category: "Elétrica",
+          price: 120,
+          provider: "João Ramos",
+          desc: "Instalação completa com checagem da fiação e garantia de 30 dias.",
+          image: "OIP (1).jpeg",
+        },
+        {
+          id: cryptoRandomId(),
+          title: "Conserto de vazamentos",
+          category: "Encanamento",
+          price: 90,
+          provider: "Ana Souza",
+          desc: "Reparo de tubulações, detecção de vazamentos e substituição de peças.",
+          image: "OIP.jpeg",
+        },
+        {
+          id: cryptoRandomId(),
+          title: "Montagem de móveis",
+          category: "Montagem",
+          price: 70,
+          provider: "Carlos Lima",
+          desc: "Montagem de móveis Ikea e similares — rápido e com cuidado.",
+          image: "amb-escrivaninha-verde-oliva-2000px.webp",
+        },
+      ];
+
+      const grid = document.getElementById("grid");
+      const resultsInfo = document.getElementById("resultsInfo");
+      const qInput = document.getElementById("q");
+      const filterCat = document.getElementById("filterCat");
+      const sortBy = document.getElementById("sortBy");
+
+      function cryptoRandomId() {
+        return Math.random().toString(36).slice(2, 10);
+      }
+
+      function formatMoney(n) {
+        return (
+          "R$ " +
+          Number(n).toLocaleString("pt-BR", { minimumFractionDigits: 0 })
+        );
+      }
+
+      function renderGrid(list) {
+        grid.innerHTML = "";
+        if (!list.length) {
+          grid.innerHTML =
+            '<div style="grid-column:1/-1;padding:18px;background:#fff;border-radius:12px;text-align:center;color:#64748b">Nenhum serviço encontrado.</div>';
+        } else {
+          list.forEach((s) => {
+            const card = document.createElement("article");
+            card.className = "card";
+            card.innerHTML = `
+            <img src="${s.image || placeholder()}" alt="${escapeHtml(s.title)}">
+            <div class="title">${escapeHtml(s.title)}</div>
+            <div style="color:#64748b;margin-top:6px">${escapeHtml(
+              s.provider
+            )} • ${escapeHtml(s.category)}</div>
+            <div class="meta">
+              <div style="font-weight:700">${formatMoney(s.price)}</div>
+              <div style="display:flex;gap:8px">
+                <button class="btn-details" data-id="${
+                  s.id
+                }">Ver detalhes</button>
+              </div>
+            </div>
+          `;
+            grid.appendChild(card);
+          });
+        }
+        resultsInfo.textContent = `${list.length} resultado(s)`;
+        attachDetailEvents();
+      }
+
+      function placeholder() {
+        return "https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1200";
+      }
+
+      function escapeHtml(text) {
+        if (!text) return "";
+        return text
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      }
+
+      function applyFilters() {
+        const q = qInput.value.trim().toLowerCase();
+        const cat = filterCat.value;
+        let list = services.filter((s) => {
+          const matchQ =
+            !q ||
+            [s.title, s.provider, s.category, s.desc]
+              .join(" ")
+              .toLowerCase()
+              .includes(q);
+          const matchCat = !cat || s.category === cat;
+          return matchQ && matchCat;
+        });
+
+        const sort = sortBy.value;
+        if (sort === "price-asc") list.sort((a, b) => a.price - b.price);
+        else if (sort === "price-desc") list.sort((a, b) => b.price - a.price);
+
+        renderGrid(list);
+      }
+
+      document
+        .getElementById("btnSearch")
+        .addEventListener("click", applyFilters);
+      qInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          applyFilters();
+        }
+      });
+      filterCat.addEventListener("change", applyFilters);
+      sortBy.addEventListener("change", applyFilters);
+
+      document
+        .getElementById("chipContainer")
+        .addEventListener("click", (e) => {
+          const chip = e.target.closest(".chip");
+          if (!chip) return;
+          filterCat.value = chip.dataset.cat || "";
+          applyFilters();
+        });
+
+      const modalCreate = document.getElementById("modalCreate");
+      const openCreate = document.getElementById("openCreate");
+      const openCreateCTA = document.getElementById("openCreateCTA");
+      const closeCreate = document.getElementById("closeCreate");
+      const formCreate = document.getElementById("formCreate");
+      const createError = document.getElementById("createError");
+
+      openCreate.addEventListener("click", () => showCreateModal());
+      openCreateCTA.addEventListener("click", () => showCreateModal());
+      closeCreate.addEventListener("click", () => hideCreateModal());
+      modalCreate.addEventListener("click", (e) => {
+        if (e.target === modalCreate) hideCreateModal();
+      });
+
+      function showCreateModal() {
+        modalCreate.style.display = "flex";
+        document.getElementById("svcTitle").focus();
+      }
+      function hideCreateModal() {
+        modalCreate.style.display = "none";
+        createError.style.display = "none";
+        formCreate.reset();
+      }
+
+      formCreate.addEventListener("submit", (e) => {
+        e.preventDefault();
+        createError.style.display = "none";
+        const title = document.getElementById("svcTitle").value.trim();
+        const cat = document.getElementById("svcCat").value.trim();
+        const desc = document.getElementById("svcDesc").value.trim();
+        const price = Number(document.getElementById("svcPrice").value);
+        const provider = document.getElementById("svcProvider").value.trim();
+        const image = document.getElementById("svcImage").value.trim();
+
+        if (!title || !cat || !desc || !provider || !price || price < 0) {
+          createError.textContent =
+            "Preencha todos os campos obrigatórios corretamente.";
+          createError.style.display = "block";
+          return;
+        }
+
+        const newSvc = {
+          id: cryptoRandomId(),
+          title,
+          category: cat,
+          desc,
+          price,
+          provider,
+          image: image || placeholder(),
+        };
+        services.unshift(newSvc);
+        hideCreateModal();
+        applyFilters();
+
+        setTimeout(() => {
+          openDetails(newSvc.id);
+        }, 200);
+      });
+
+      const modalDetails = document.getElementById("modalDetails");
+      const closeDetails = document.getElementById("closeDetails");
+      const detailsContent = document.getElementById("detailsContent");
+
+      modalDetails.addEventListener("click", (e) => {
+        if (e.target === modalDetails) hideDetails();
+      });
+      closeDetails.addEventListener("click", hideDetails);
+
+      function attachDetailEvents() {
+        document.querySelectorAll(".btn-details").forEach((btn) => {
+          btn.onclick = () => openDetails(btn.dataset.id);
+        });
+      }
+
+      function openDetails(id) {
+        const s = services.find((x) => x.id === id);
+        if (!s) return;
+        detailsContent.innerHTML = `
+        <div class="details-panel">
+          <div style="flex:1">
+            <img src="${s.image || placeholder()}" alt="${escapeHtml(s.title)}">
+          </div>
+          <div style="flex:1">
+            <h2 style="margin-bottom:6px">${escapeHtml(s.title)}</h2>
+            <div style="color:#64748b;margin-bottom:8px">${escapeHtml(
+              s.provider
+            )} • ${escapeHtml(s.category)}</div>
+            <div style="font-weight:800;font-size:20px;margin-bottom:12px">${formatMoney(
+              s.price
+            )}</div>
+            <p style="line-height:1.6;color:#0f172a">${escapeHtml(s.desc)}</p>
+            <div style="margin-top:16px">
+              <button class="primary-btn" id="btnChatSim">Enviar mensagem</button>
+              <button class="btn-ghost" id="btnContratar">Contratar</button>
+            </div>
+          </div>
+        </div>
+      `;
+        modalDetails.style.display = "flex";
+
+        const btnChatSim = document.getElementById("btnChatSim");
+        const btnContratar = document.getElementById("btnContratar");
+        btnChatSim &&
+          (btnChatSim.onclick = () => {
+            alert("Abrir chat (mock).");
+          });
+        btnContratar &&
+          (btnContratar.onclick = () => {
+            abrirPagamento();
+          });
+      }
+
+      function hideDetails() {
+        modalDetails.style.display = "none";
+        detailsContent.innerHTML = "";
+      }
+
+      applyFilters();
+
+      document
+        .getElementById("navHome")
+        .addEventListener("click", () =>
+          window.scrollTo({ top: 0, behavior: "smooth" })
+        );
+      document
+        .getElementById("navBuscar")
+        .addEventListener("click", () => qInput.focus());
+    </script>
+  </body>
+</html>
